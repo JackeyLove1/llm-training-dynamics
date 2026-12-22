@@ -1,0 +1,6 @@
+{
+  "origin": "https://viewer.example.org",
+  "directory": "/srv/shared/your-name/math",
+  "sshHost": "my-cpu-host",
+  "deployRoot": "/srv/shared/your-name/llm-training-dynamics"
+}

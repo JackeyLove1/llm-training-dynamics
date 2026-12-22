@@ -1,0 +1,37 @@
+{
+  "name": "llm-training-dynamics",
+  "private": true,
+  "description": "大模型训练动力学 · LLM Training Dynamics，含数学推导、PyTorch 示例和 Vue 交互实验。",
+  "license": "MIT",
+  "homepage": "https://jackeylove1.github.io/llm-training-dynamics/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/JackeyLove1/llm-training-dynamics.git"
+  },
+  "type": "module",
+  "scripts": {
+    "docs:dev": "vitepress dev .",
+    "docs:build": "vitepress build .",
+    "docs:pages": "DOCS_TARGET=pages vitepress build .",
+    "check:pages": "DOCS_TARGET=pages node tests/check-site.mjs",
+    "pages:publish": "npm run docs:pages && npm run check:pages && gh-pages -d .vitepress/dist-pages --nojekyll -m \"Publish LLM Training Dynamics\"",
+    "docs:intranet": "CML_INTRANET=1 vitepress build .",
+    "check:intranet": "CML_INTRANET=1 node tests/check-site.mjs",
+    "docs:preview": "vitepress preview .",
+    "check:site": "node tests/check-site.mjs",
+    "check:examples": "python tests/check_examples.py",
+    "cml:connect": "bash deploy/connect.sh",
+    "cml:share": "npm run docs:intranet && npm run check:intranet && python3 deploy/publish.py --intranet && npm run check:intranet -- --remote",
+    "cml:publish": "npm run docs:build && npm run check:site && python3 deploy/publish.py && npm run cml:connect && SITE_ORIGIN=http://127.0.0.1:8794 npm run check:site"
+  },
+  "devDependencies": {
+    "beautiful-mermaid": "^1.1.3",
+    "gh-pages": "6.3.0",
+    "markdown-it-mathjax3": "^4.3.2",
+    "mermaid": "^11.17.2",
+    "playwright-core": "^1.66.1",
+    "vite": "^5.4.21",
+    "vitepress": "^1.6.4",
+    "vue": "^3.5.48"
+  }
+}

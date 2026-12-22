@@ -14,7 +14,7 @@
     "docs:build": "vitepress build .",
     "docs:pages": "DOCS_TARGET=pages vitepress build .",
     "check:pages": "DOCS_TARGET=pages node tests/check-site.mjs",
-    "pages:publish": "npm run docs:pages && npm run check:pages && gh-pages -d .vitepress/dist-pages --nojekyll -m \"Publish LLM Training Dynamics\"",
+    "pages:publish": "npm run docs:pages && npm run check:pages && gh-pages -d .vitepress/dist-pages --nojekyll --remove \"{**/*,.vitepress/**,.gitignore}\" -m \"Publish LLM Training Dynamics\"",
     "docs:intranet": "CML_INTRANET=1 vitepress build .",
     "check:intranet": "CML_INTRANET=1 node tests/check-site.mjs",
     "docs:preview": "vitepress preview .",
